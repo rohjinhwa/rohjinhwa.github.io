@@ -6,25 +6,30 @@
 <meta name="robots" content="noindex">
 <title>2주차 · 문제를 발견하고 해결하는 디지털 사고 | 건국대학교 인공지능과 디지털 사고</title>
 <style>
-:root{--ink:#1a1a1a;--sub:#555;--line:#d9d9d9;--soft:#f5f5f3;--accent:#1d4d3a}
+:root{--ink:#1a1a1a;--sub:#555;--line:#d9d9d9;--soft:#f5f5f3;--accent:#1d4d3a;--mark:#fff1a8}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.75;font-size:17px;word-break:keep-all}
 a{color:var(--accent)}
-header.top{border-bottom:1px solid var(--line)}
-header.top .in{max-width:780px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header.top .in{max-width:780px;margin:0 auto;padding:10px 20px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
 header.top a{text-decoration:none;color:var(--ink);font-weight:600}
+header.top .prog{font-size:13px;color:var(--sub);white-space:nowrap}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:3px;width:0;background:var(--accent);transition:width .3s}
 main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
 .draft{border:1px solid var(--ink);padding:10px 14px;font-size:14px;margin-bottom:28px}
 .week{font-size:14px;letter-spacing:.08em;color:var(--sub)}
 h1{font-size:30px;line-height:1.35;margin:6px 0 14px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--sub);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:22px}
 .meta b{color:var(--ink);font-weight:600}
-.result{background:var(--soft);padding:14px 18px;margin:0 0 22px}
-.result .k{font-size:13px;color:var(--sub)}
-.result .v{font-weight:700;font-size:18px}
+.goal{display:grid;grid-template-columns:90px 1fr;gap:6px 14px;background:var(--soft);padding:14px 18px;margin:0 0 22px;font-size:16px}
+.goal b{font-size:14px;color:var(--sub);padding-top:1px}
 .ask{border-left:4px solid var(--accent);padding:6px 0 6px 16px;margin:26px 0}
 .ask .k{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.04em}
 .ask .v{font-size:21px;font-weight:700;line-height:1.45}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 10px}
+.how div{border:1px solid var(--line);padding:10px 12px;font-size:15px}
+.how b{display:block;font-size:15px;margin-bottom:2px}
 h2{font-size:22px;margin:46px 0 10px;padding-top:12px;border-top:2px solid var(--ink)}
 h3{font-size:18px;margin:28px 0 6px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
@@ -35,30 +40,59 @@ th{background:var(--soft);font-weight:600}
 .ex b{color:var(--ink)}
 details{border:1px solid var(--line);padding:8px 12px;margin:6px 0}
 details summary{cursor:pointer}
-details p{margin:6px 0 2px;color:var(--accent);font-weight:600}
-.step{margin:26px 0 6px;font-weight:700}
-.step span{display:inline-block;min-width:92px;margin-right:10px;font-size:13px;color:var(--sub);font-weight:600}
-.why{font-size:15px;color:var(--sub);margin:0 0 8px}
-.code{position:relative;margin:8px 0 18px}
+details.q p{margin:6px 0 2px;color:var(--accent);font-weight:600}
+.stephead{display:flex;align-items:baseline;gap:12px;margin:38px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.stephead .no{font-size:13px;font-weight:700;color:#fff;background:var(--accent);padding:2px 8px;white-space:nowrap}
+.stephead .t{font-size:19px;font-weight:700;line-height:1.4}
+.stephead .tm{font-size:13px;color:var(--sub);white-space:nowrap;margin-left:auto}
+.why{font-size:15px;color:var(--sub);margin:4px 0 8px}
+ol.do{margin:6px 0 10px;padding-left:22px}
+ol.do li{margin:3px 0}
+.check{border-left:4px solid var(--accent);background:var(--soft);padding:8px 14px;margin:10px 0;font-size:15px}
+.check b,.tip b{margin-right:6px}
+.tip{border:1px dashed var(--sub);padding:8px 14px;margin:10px 0;font-size:15px}
+details.ans{border:1px solid var(--accent);padding:0;margin:12px 0}
+details.ans summary{padding:9px 14px;font-weight:700;color:var(--accent);list-style:none}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary:before{content:"▸ "}
+details.ans[open] summary:before{content:"▾ "}
+details.ans .in{padding:4px 16px 12px;border-top:1px solid var(--line);font-size:16px}
+details.ans .who{font-size:13px;color:var(--sub);margin:8px 0}
+details.ans .ai{background:var(--soft);padding:10px 14px;margin:8px 0;font-size:15px}
+details.ans .ai .lb{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+.bad{color:#7a2e2e}
+mark{background:var(--mark);color:inherit;padding:0 2px}
+.code{position:relative;margin:8px 0 14px}
+.code .lb{font-size:13px;color:var(--sub);margin-bottom:4px}
 .code pre{background:var(--soft);border:1px solid var(--line);padding:14px 16px;margin:0;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,"Apple SD Gothic Neo",monospace;font-size:14.5px;line-height:1.65}
-.code button{position:absolute;top:8px;right:8px;font-size:13px;padding:3px 10px;border:1px solid var(--ink);background:#fff;cursor:pointer}
+.code button{position:absolute;top:28px;right:8px;font-size:13px;padding:3px 10px;border:1px solid var(--ink);background:#fff;cursor:pointer}
 .code button.done{background:var(--ink);color:#fff}
+.donebtn{display:inline-block;margin:6px 0 4px;font-size:14px;padding:6px 14px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;font-weight:600}
+.donebtn.on{background:var(--accent);color:#fff}
 ul.tight{margin:6px 0 14px;padding-left:22px}
+ul.box{list-style:none;padding:0;margin:8px 0 12px}
+ul.box li{margin:5px 0}
+ul.box input{margin-right:8px;transform:scale(1.15)}
 .hw li{margin:4px 0}
 .tag{display:inline-block;font-size:12px;border:1px solid var(--ink);padding:0 6px;margin-right:6px;vertical-align:2px}
+.ref{margin:6px 0 16px;padding:0;list-style:none}
+.ref li{padding:10px 0;border-bottom:1px solid var(--line)}
+.ref .bib{font-weight:600}
+.ref .bib small{font-weight:400;color:var(--sub)}
+.ref p{margin:3px 0 0;font-size:15px;color:var(--sub)}
 nav.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
 nav.pager .off{color:#999}
 footer{max-width:780px;margin:0 auto;padding:18px 20px 40px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
-@media (max-width:560px){body{font-size:16px}h1{font-size:25px}.ask .v{font-size:19px}}
+@media (max-width:560px){body{font-size:16px}h1{font-size:25px}.ask .v{font-size:19px}.how{grid-template-columns:1fr}.goal{grid-template-columns:72px 1fr}.stephead{flex-wrap:wrap}.stephead .tm{margin-left:0}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a href="index.html">건국대학교 · 인공지능과 디지털 사고</a><span><a href="../" style="font-weight:400">노진화 강의자료실</a></span></div></header>
+<header class="top"><div class="in"><a href="index.html">건국대학교 · 인공지능과 디지털 사고</a><span class="prog">진행 <b id="prog">0 / 9</b> 단계 · <a href="../" style="font-weight:400">노진화 강의자료실</a></span></div><div class="bar"><i id="bar"></i></div></header>
 <main>
 
-<div class="draft">견본: 2주차만 채운 시안입니다. 예시 인물, 제출처, 날짜는 수강생과 학교 일정이 정해지면 바꿉니다.</div>
+<div class="draft">견본: 2주차만 채운 시안입니다. 예시 인물, 제출처, 날짜는 수강생과 학교 일정이 정해지면 바꿉니다. 화면 캡처는 수업에서 쓸 AI 도구가 정해지면 넣습니다.</div>
 
-<div class="week">WEEK 02 · 공통</div>
+<div class="week">WEEK 02 · 공통 · 따라하기</div>
 <h1>문제를 발견하고 해결하는 디지털 사고</h1>
 <div class="meta">
 <span><b>도구</b> 생성형 AI 하나(ChatGPT·Gemini·Claude 가운데 쓰던 것), 구글 문서</span>
@@ -66,9 +100,20 @@ footer{max-width:780px;margin:0 auto;padding:18px 20px 40px;font-size:13px;color
 <span><b>수업</b> 135분</span>
 </div>
 
-<div class="result"><div class="k">이번 주 결과물</div><div class="v">문제정의서 1장 + 이번 주 기록(질문 네 개)</div></div>
-
+<div class="goal">
+<b>목표</b><span>AI에게 일을 시키기 전에, 내가 풀려는 문제를 한 문장으로 정합니다.</span>
+<b>준비물</b><span>쓰던 생성형 AI 하나, 구글 문서, 이번 주에 겪은 불편 몇 가지</span>
+<b>결과물</b><span>문제정의서 1장 + 이번 주 기록(질문 네 개)</span>
+</div>
 <div class="ask"><div class="k">이번 주의 맡김 질문</div><div class="v">문제를 고르는 일도 AI에 맡길 수 있을까?</div></div>
+
+<h3 style="margin-top:8px">따라 하는 법</h3>
+<div class="how">
+<div><b>① 순서대로 합니다</b>STEP마다 '할 일'을 위에서부터 합니다.</div>
+<div><b>② 복사합니다</b>[복사]를 눌러 AI 입력창에 붙여 넣습니다. <mark>노란 칸</mark>은 내 내용으로 바꿉니다.</div>
+<div><b>③ 맞춰 봅니다</b>내 답을 쓴 뒤 [정답 보기]를 엽니다. 끝나면 [이 단계 완료]를 누릅니다. 진행은 이 브라우저에 저장됩니다.</div>
+</div>
+<p class="why">문제정의에는 하나뿐인 정답이 없습니다. [정답 보기]의 예시는 '여기까지 되면 다음 STEP으로 가도 된다'는 기준입니다. 예시와 같은 문제는 고르지 않습니다.</p>
 
 <h2>이번 주에 할 일</h2>
 <p>AI는 질문을 받으면 몇 초 안에 답을 냅니다. 질문이 흐리면 흐린 답이 몇 초 안에 나옵니다. 그래서 이번 주에는 AI에게 무엇을 시키기 전에, <b>내가 풀려는 문제가 무엇인지</b>부터 정합니다.</p>
@@ -84,14 +129,27 @@ footer{max-width:780px;margin:0 auto;padding:18px 20px 40px;font-size:13px;color
 
 <h2>Part 1. 해결책부터 떠올리는 습관</h2>
 <p>문제를 물으면 대부분 해결책으로 답합니다. "보고서 쓰는 앱이 필요해요"는 해결책입니다. 앱이 왜 필요한지, 누가 무엇 때문에 힘든지가 빠져 있습니다. 해결책부터 정하면 AI도 그 해결책을 그럴듯하게 꾸며 줄 뿐, 그것이 맞는 해결책인지는 묻지 않습니다.</p>
-<h3>연습: 문제일까, 해결책일까?</h3>
-<p class="why">각 문장을 읽고 먼저 답해 본 뒤 눌러서 확인하세요.</p>
-<details><summary>① 시험 공부 계획을 짜 주는 앱이 필요하다.</summary><p>해결책. 누가 무엇 때문에 계획을 못 짜는지가 없습니다.</p></details>
-<details><summary>② 야간 수업을 듣는 직장인이 퇴근 뒤 지쳐 복습을 미루다가 시험 직전에 몰아서 공부한다.</summary><p>문제. 누가(직장인 학생), 상황(퇴근 뒤), 이유(지침), 손해(몰아서 공부)가 다 있습니다.</p></details>
-<details><summary>③ 고객 응대를 AI 챗봇으로 자동화하자.</summary><p>해결책. 지금 고객 응대에서 무엇이 막히는지가 없습니다.</p></details>
-<details><summary>④ 동네 식당 사장님이 예약을 전화로만 받아서 점심시간에 걸려 오는 전화를 놓친다.</summary><p>문제. 이 문장에서는 챗봇, 문자 예약, 예약 시간 바꾸기 등 여러 해결책이 나올 수 있습니다.</p></details>
-<details><summary>⑤ 팀원 모두가 같은 일정표를 쓰게 하자.</summary><p>해결책. 일정이 왜 어긋나는지부터 적어야 합니다.</p></details>
+<h3>느린 엘리베이터 이야기</h3>
+<p>어느 사무실 건물의 입주자들이 엘리베이터가 너무 느리다고 불평합니다. '엘리베이터가 느리다'를 문제로 잡으면 답은 모터 교체나 새 엘리베이터이고, 돈이 많이 듭니다. 문제를 '기다리는 시간이 짜증 난다'로 다시 쓰면 다른 답이 나옵니다. 엘리베이터 옆에 거울을 붙이자 불평이 줄었습니다. 거울은 엘리베이터를 조금도 빠르게 하지 않습니다. 같은 불편을 어떤 문장으로 쓰느냐가 답의 범위를 정합니다.</p>
+<p class="why">출처: Thomas Wedell-Wedellsborg, "Are You Solving the Right Problems?", <i>Harvard Business Review</i>, 2017년 1·2월호. 아래 '함께 볼 책·글·자료'에 링크가 있습니다.</p>
 
+<h3>연습: 문제일까, 해결책일까?</h3>
+<p class="why">각 문장을 읽고 먼저 답해 본 뒤 눌러서 확인합니다.</p>
+<details class="q"><summary>① 시험 공부 계획을 짜 주는 앱이 필요하다.</summary><p>해결책. 누가 무엇 때문에 계획을 못 짜는지가 없습니다.</p></details>
+<details class="q"><summary>② 야간 수업을 듣는 직장인이 퇴근 뒤 지쳐 복습을 미루다가 시험 직전에 몰아서 공부한다.</summary><p>문제. 누가(직장인 학생), 상황(퇴근 뒤), 이유(지침), 손해(몰아서 공부)가 다 있습니다.</p></details>
+<details class="q"><summary>③ 고객 응대를 AI 챗봇으로 자동화하자.</summary><p>해결책. 지금 고객 응대에서 무엇이 막히는지가 없습니다.</p></details>
+<details class="q"><summary>④ 동네 식당 사장님이 예약을 전화로만 받아서 점심시간에 걸려 오는 전화를 놓친다.</summary><p>문제. 이 문장에서는 챗봇, 문자 예약, 예약 시간 바꾸기 등 여러 해결책이 나올 수 있습니다.</p></details>
+<details class="q"><summary>⑤ 팀원 모두가 같은 일정표를 쓰게 하자.</summary><p>해결책. 일정이 왜 어긋나는지부터 적어야 합니다.</p></details>
+
+<h3>검증 연습: 55분은 누구의 말일까? (5분)</h3>
+<p>"문제를 풀 시간이 1시간 있다면 55분은 문제를 정의하는 데 쓰겠다." 이번 주 주제와 꼭 맞는 이 말을 AI에게 물어봅니다.</p>
+<div class="code"><div class="lb">📋 AI 입력창에 붙여 넣기</div><button type="button">복사</button><pre>'문제를 풀 시간이 1시간 있다면 55분은 문제를 정의하는 데 쓰고 5분은 해결하는 데 쓰겠다'는 말은 누가 했어? 처음 나온 출처(책 · 글 · 연도)도 알려 줘.</pre></div>
+<p>AI가 누구라고 답했는지, 출처를 무엇이라고 했는지 적은 뒤 정답을 엽니다.</p>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<p>이 말은 흔히 아인슈타인의 말로 돌아다닙니다. 인용문의 출처를 추적하는 사이트 Quote Investigator는 아인슈타인이 이런 말을 했다는 근거가 없다고 결론 내렸습니다. 아인슈타인 어록을 모은 『The Ultimate Quotable Einstein』(프린스턴대 출판부)에도 없습니다. 비슷한 말은 1966년 제조업 관리에 관한 글에 '예일대학교의 한 교수'가 한 말로 나오고, 시간도 40분과 20분으로 나뉘어 있습니다. 가장 이른 흔적은 인디애나대학교 수학자 로버트 J. 에일리(Robert J. Aley)를 가리킵니다.</p>
+<p>AI가 아인슈타인이라고 답했다면, 그 답이 이번 학기 평가의 '결과 검증'이 왜 있는지 보여 줍니다. 유명한 사람의 이름이 붙은 문장일수록 원출처를 확인합니다.</p>
+<p class="why">출처: Quote Investigator, "I Would Spend 55 Minutes Defining the Problem and then Five Minutes Solving It", 2014년 5월 22일 글(2026년 3월 고침).</p>
+</div></details>
 <h2>Part 2. 다섯 도구를 한 예시로</h2>
 <p class="why">아래 예시는 설명을 위해 만든 인물입니다.</p>
 
@@ -135,44 +193,173 @@ footer{max-width:780px;margin:0 auto;padding:18px 20px 40px;font-size:13px;color
 <h3>맡김 질문으로 다시 보기</h3>
 <p>위 네 단계 가운데 AI에 맡길 수 있는 곳은 어디이고, 사람이 남겨야 하는 곳은 어디일까요? ③ 요약 초안은 AI가 잘하는 일입니다. ④ 숫자 확인은 누가 책임질까요? 그리고 처음에 '모으기가 문제'라고 알아낸 일은 AI가 할 수 있었을까요? AI는 이 팀의 금요일 오후를 본 적이 없습니다.</p>
 
-<h2>Part 3. 실습: 내 문제를 정의하기</h2>
+<h2>Part 3. 따라하기: 내 문제를 정의하기</h2>
+<p>STEP 1부터 순서대로 합니다. [정답 보기]에는 한 학생(가명 한서윤, 회사원, 야간 수업)이 같은 STEP을 해 본 예시가 들어 있습니다. 내 답을 먼저 쓰고 엽니다.</p>
 
-<p class="step"><span>STEP 1 · 15분</span>AI 없이 내 불편 다섯 개 적기</p>
+<div class="stephead"><span class="no">STEP 1</span><span class="t">AI 없이 내 불편 다섯 개 적기</span><span class="tm">15분</span></div>
 <p class="why">AI가 먼저 쓰면 내 문제가 아니라 누구에게나 그럴듯한 문제가 나옵니다. 그래서 첫 단계는 손으로 합니다.</p>
-<p>일터, 학교, 집, 출퇴근길에서 이번 주에 짜증 났던 일 다섯 개를 적습니다. 문장이 엉성해도 괜찮습니다.</p>
+<ol class="do">
+<li>AI 창은 닫고, 종이나 구글 문서를 엽니다.</li>
+<li>일터, 학교, 집, 출퇴근길에서 이번 주에 짜증 났던 일 다섯 개를 적습니다. 문장이 엉성해도 괜찮습니다.</li>
+<li>'앱', '프로그램', '~하자'가 들어간 줄은 해결책입니다. 무엇이 불편했는지로 고쳐 씁니다.</li>
+</ol>
+<div class="check"><b>확인</b>다섯 줄이 모두 '무엇이 불편했다'로 끝나면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<div class="who">예시 학생 · 한서윤(가명) · 회사원 · 수요일 야간 수업</div>
+<ol>
+<li>퇴근하고 바로 오면 저녁을 못 먹고 수업을 듣는다.</li>
+<li>수업 자료가 LMS, 단톡방, 메일로 따로 와서 매번 찾는다.</li>
+<li>복습을 주말로 미루다가 주말에 회사 일이 생기면 못 한다.</li>
+<li>팀 과제 모임 시간을 다섯 명이 맞추지 못한다.</li>
+<li>회사 보고서 양식이 부서마다 달라 매번 다시 맞춘다.</li>
+</ol>
+<p>처음에는 3번을 "복습 알림 앱이 있으면 좋겠다"라고 썼습니다. 해결책이라서 불편으로 고쳐 썼습니다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s1">이 단계 완료</button>
 
-<p class="step"><span>STEP 2 · 10분</span>하나를 골라 문제 문장으로 쓰기</p>
-<p>공식에 맞춰 한 문장으로 씁니다. 해결책이 들어가면 지웁니다.</p>
+<div class="stephead"><span class="no">STEP 2</span><span class="t">하나를 골라 문제 문장으로 쓰기</span><span class="tm">10분</span></div>
+<ol class="do">
+<li>다섯 개 가운데 가장 자주 겪는 것 하나를 고릅니다.</li>
+<li>아래 공식에 맞춰 한 문장으로 씁니다.</li>
+<li>해결책이 들어가면 지웁니다.</li>
+</ol>
 <div class="formula">[누가]가 [어떤 상황에서] [무엇 때문에] [어떤 손해]를 본다.</div>
+<div class="check"><b>확인</b>문장에 누가 · 어떤 상황 · 무엇 때문에 · 어떤 손해, 네 칸이 다 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<p><b>고른 것</b>: 3번(복습)</p>
+<p><b>문제 문장</b>: 야간 수업을 듣는 직장인 학생이 평일에는 퇴근 뒤 지쳐서 복습을 주말로 미루는데, 주말에 회사 일이 생기면 복습을 못 한 채 다음 수업에 들어가 앞부분을 따라가지 못한다.</p>
+<table>
+<tr><th style="width:26%">칸</th><th>문장에서 찾은 곳</th></tr>
+<tr><td>누가</td><td>야간 수업을 듣는 직장인 학생</td></tr>
+<tr><td>어떤 상황에서</td><td>평일 퇴근 뒤, 그리고 주말</td></tr>
+<tr><td>무엇 때문에</td><td>지쳐서 미루고, 주말에는 회사 일이 생겨서</td></tr>
+<tr><td>어떤 손해</td><td>다음 수업 앞부분을 따라가지 못한다</td></tr>
+</table>
+<p class="bad">틀린 예: "복습 관리 앱이 필요하다"(해결책) · "공부할 시간이 없다"(누가와 손해가 없음)</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s2">이 단계 완료</button>
 
-<p class="step"><span>STEP 3 · 15분</span>AI에게 빈 곳과 반론을 묻기</p>
+<div class="stephead"><span class="no">STEP 3</span><span class="t">AI에게 빈 곳과 반론을 묻기</span><span class="tm">15분</span></div>
 <p class="why">AI에게 답을 달라고 하지 않고, 내 문장의 약한 곳을 찾아 달라고 합니다.</p>
-<div class="code"><button type="button">복사</button><pre>나는 아래 문제를 풀고 싶어. 해결책은 아직 말하지 마.&#10;&#10;문제: [내 문제 문장]&#10;&#10;1. 이 문장에서 '누가 · 어떤 상황에서 · 무엇 때문에 · 어떤 손해'가 빠졌거나 흐린 곳을 짚어 줘.&#10;2. 이것이 진짜 문제가 아닐 수 있는 이유를 세 가지 말해 줘.&#10;3. 이 문제가 사실인지 내가 확인해야 할 것을 질문 세 개로 만들어 줘.</pre></div>
-<p>AI의 지적을 보고 문장을 고칩니다. 고치지 않기로 한 지적이 있으면 그 이유를 기록에 적습니다.</p>
+<ol class="do">
+<li>쓰던 AI를 열고 새 대화를 시작합니다.</li>
+<li>아래 상자의 [복사]를 눌러 붙여 넣고, <mark>노란 칸</mark>에 STEP 2의 문장을 넣어 보냅니다.</li>
+<li>AI의 지적을 보고 문장을 고칩니다.</li>
+<li>받아들이지 않은 지적이 있으면 그 이유를 적어 둡니다. STEP 8 기록에 씁니다.</li>
+</ol>
+<div class="code"><div class="lb">📋 AI 입력창에 붙여 넣기 · 노란 칸을 바꿉니다</div><button type="button">복사</button><pre>나는 아래 문제를 풀고 싶어. 해결책은 아직 말하지 마.&#10;&#10;문제: <mark>[내 문제 문장]</mark>&#10;&#10;1. 이 문장에서 '누가 · 어떤 상황에서 · 무엇 때문에 · 어떤 손해'가 빠졌거나 흐린 곳을 짚어 줘.&#10;2. 이것이 진짜 문제가 아닐 수 있는 이유를 세 가지 말해 줘.&#10;3. 이 문제가 사실인지 내가 확인해야 할 것을 질문 세 개로 만들어 줘.</pre></div>
+<div class="tip"><b>주의</b>AI가 해결책을 말하기 시작하면 "해결책은 말하지 말라고 했어"라고 한 번 더 보냅니다.</div>
+<div class="check"><b>확인</b>고친 문장 하나, 그리고 받아들이지 않은 지적과 그 이유가 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<div class="ai"><span class="lb">AI 답 예시 · 줄인 것입니다. 실제 답은 물을 때마다 다릅니다.</span>
+1. 흐린 곳: '지쳐서'가 원인인지 '시간이 없어서'가 원인인지 갈리지 않습니다. '따라가지 못한다'가 얼마나 자주인지도 없습니다.<br>
+2. 진짜 문제가 아닐 수 있는 이유: ① 복습 없이도 따라가는 학생이 많다면 복습이 핵심이 아닐 수 있습니다. ② 수업 자료가 늦게 올라와서 복습을 못 하는 것일 수 있습니다. ③ 주말 회사 일은 학생이 바꿀 수 없는 조건입니다.<br>
+3. 확인 질문: ① 지난 4주 동안 복습한 날은 며칠인가? ② 복습한 주와 안 한 주에 수업 이해도가 달랐나? ③ 같은 반 직장인 학생 가운데 같은 일을 겪는 사람은 몇 명인가?</div>
+<p><b>고친 문장</b>: 야간 수업을 듣는 직장인 학생이 평일 퇴근 뒤에는 복습할 힘이 없어 주말로 미루는데, 지난 4주 가운데 3주는 주말에도 회사 일로 못 해서 다음 수업 앞부분 30분을 따라가지 못했다.</p>
+<p><b>받아들이지 않은 지적</b>: 2-③ "주말 회사 일은 바꿀 수 없는 조건". 바꿀 수 없어도 이 문제의 한 부분이라서 문장에 남겼습니다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s3">이 단계 완료</button>
+<div class="stephead"><span class="no">STEP 4</span><span class="t">AI와 함께 문제 나누기</span><span class="tm">15분</span></div>
+<ol class="do">
+<li>같은 대화창에 아래를 붙여 넣습니다. <mark>노란 칸</mark>에는 STEP 3에서 고친 문장을 넣습니다.</li>
+<li>나온 표에서 '추정'이라고 표시된 칸을 셉니다.</li>
+<li>내가 아는 칸은 고쳐 쓰고, 모르는 칸은 '물어볼 것'으로 표시합니다. STEP 6에서 사람에게 묻습니다.</li>
+</ol>
+<div class="code"><div class="lb">📋 같은 대화창에 붙여 넣기 · 노란 칸을 바꿉니다</div><button type="button">복사</button><pre>아래 문제를 지금 사람들이 하는 순서대로 나눠 줘.&#10;&#10;문제: <mark>[고친 문제 문장]</mark>&#10;&#10;- 5단계 이내로 나눠 줘.&#10;- 표로 정리해 줘: 단계 | 하는 사람 | 걸리는 시간 | 막히는 이유&#10;- 시간이 가장 많이 걸리거나 실수가 나는 단계를 표시해 줘.&#10;- 네가 짐작으로 채운 칸은 '추정'이라고 표시해 줘.</pre></div>
+<div class="check"><b>확인</b>표가 5단계 이내이고, '추정' 칸마다 '고침' 또는 '물어볼 것'이 붙어 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<table>
+<tr><th>단계</th><th>하는 사람</th><th>걸리는 시간</th><th>막히는 이유</th></tr>
+<tr><td>① 수업 자료 찾기</td><td>나</td><td>15분</td><td>LMS·단톡방·메일에 흩어져 있음</td></tr>
+<tr><td>② 지난 수업 떠올리기</td><td>나</td><td>20분</td><td><s>필기가 없음(추정)</s> → 고침: 필기는 슬라이드 사진으로만 있음</td></tr>
+<tr><td>③ 과제·퀴즈 범위 확인</td><td>나</td><td>10분</td><td>공지가 여러 곳으로 옴</td></tr>
+<tr><td>④ 복습하기 ★</td><td>나</td><td>60분</td><td>평일엔 힘이 없고 주말엔 회사 일</td></tr>
+<tr><td>⑤ 모르는 것 묻기</td><td>나·교수</td><td>정해지지 않음(추정)</td><td>물어볼 시간이 수업 직전뿐(추정) → 물어볼 것</td></tr>
+</table>
+<p>'추정' 세 칸 가운데 하나는 내가 알아서 고쳤고, 둘은 사람에게 물어봅니다. ①과 ③은 Part 2 영업팀 예시와 같은 모양입니다. 흩어진 기록을 한 사람이 모읍니다. 패턴 인식이 여기서 쓰입니다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s4">이 단계 완료</button>
 
-<p class="step"><span>STEP 4 · 15분</span>AI와 함께 문제 나누기</p>
-<div class="code"><button type="button">복사</button><pre>아래 문제를 지금 사람들이 하는 순서대로 나눠 줘.&#10;&#10;문제: [고친 문제 문장]&#10;&#10;- 5단계 이내로 나눠 줘.&#10;- 표로 정리해 줘: 단계 | 하는 사람 | 걸리는 시간 | 막히는 이유&#10;- 시간이 가장 많이 걸리거나 실수가 나는 단계를 표시해 줘.&#10;- 네가 짐작으로 채운 칸은 '추정'이라고 표시해 줘.</pre></div>
-<p><b>확인할 것:</b> '추정'이라고 표시된 칸이 몇 개인가요? 그 칸은 AI가 모르는 내 상황입니다. 내가 알고 있으면 고쳐 쓰고, 모르면 STEP 6에서 사람에게 묻습니다.</p>
-
-<p class="step"><span>STEP 5 · 10분</span>맡김 표 만들기</p>
-<p>STEP 4의 단계마다, AI에 맡길지 내가 남길지와 그 이유를 한 줄씩 적습니다.</p>
+<div class="stephead"><span class="no">STEP 5</span><span class="t">맡김 표 만들기</span><span class="tm">10분</span></div>
+<ol class="do">
+<li>STEP 4의 단계마다 'AI에 맡김' 또는 '내가 남김'을 고릅니다.</li>
+<li>이유를 한 줄씩 씁니다. 이유는 두 질문에 답하면 나옵니다. <b>틀리면 내가 알아챌 수 있나? 틀리면 누가 손해를 보나?</b></li>
+</ol>
 <table>
 <tr><th>단계</th><th>AI에 맡김 / 내가 남김</th><th>이유</th></tr>
 <tr><td>예: 요약 초안</td><td>AI에 맡김</td><td>틀려도 내가 숫자를 확인하면 잡을 수 있다</td></tr>
 <tr><td>예: 숫자 확인</td><td>내가 남김</td><td>틀리면 내 이름으로 나간다</td></tr>
 </table>
+<div class="tip"><b>참고</b>AI가 잘하는 일과 못하는 일의 경계는 고르지 않습니다. 보스턴컨설팅그룹(BCG) 직원 758명이 참여한 실험에서, AI가 잘하는 과제 18개에서는 AI를 쓴 사람이 과제를 12.2% 더 많이, 25.1% 더 빨리 끝냈습니다. AI의 능력 밖에 있는 과제에서는 AI를 쓴 사람이 정답을 낼 가능성이 19% 낮았습니다(Dell'Acqua 외, 하버드경영대학원 워킹페이퍼 24-013, 2023). 그래서 일 전체가 아니라 단계마다 따로 정합니다.</div>
+<div class="check"><b>확인</b>모든 단계에 고른 것과 이유가 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<table>
+<tr><th>단계</th><th>맡김 / 남김</th><th>이유</th></tr>
+<tr><td>① 수업 자료 찾기</td><td>내가 남김</td><td>AI는 LMS와 단톡방에 들어갈 수 없다. 모으는 규칙(폴더 하나)을 내가 정한다.</td></tr>
+<tr><td>② 지난 수업 떠올리기</td><td>AI에 맡김</td><td>슬라이드 사진을 주고 요약을 받는다. 틀리면 슬라이드와 대조해 바로 알아챌 수 있다.</td></tr>
+<tr><td>③ 과제·퀴즈 범위 확인</td><td>내가 남김</td><td>AI는 우리 수업 공지를 볼 수 없다. 틀리면 점수를 잃는 사람은 나다.</td></tr>
+<tr><td>④ 복습하기</td><td>나눠서</td><td>연습 문제 만들기는 AI에, 풀기는 내가 한다. 문제가 조금 틀려도 손해가 작다.</td></tr>
+<tr><td>⑤ 모르는 것 묻기</td><td>내가 남김</td><td>평가 기준은 교수가 정한다. AI의 답이 맞아도 우리 수업 기준과 다를 수 있다.</td></tr>
+</table>
+</div></details>
+<button type="button" class="donebtn" data-s="s5">이 단계 완료</button>
 
-<p class="step"><span>STEP 6 · 과제</span>사람에게 확인하기</p>
+<div class="stephead"><span class="no">STEP 6</span><span class="t">사람에게 확인하기</span><span class="tm">과제</span></div>
 <p class="why">AI가 대신할 수 없는 단계입니다.</p>
-<p>이 문제를 실제로 겪는 사람 한 명(나 자신 말고)에게 물어봅니다. 질문은 STEP 3에서 AI가 만든 확인 질문 세 개를 그대로 써도 됩니다. 들은 말은 그대로 받아 적습니다.</p>
+<ol class="do">
+<li>이 문제를 실제로 겪는 사람 한 명(나 말고)을 고릅니다.</li>
+<li>STEP 3에서 AI가 만든 확인 질문 세 개를 그대로 묻습니다. STEP 4의 '물어볼 것'도 함께 묻습니다.</li>
+<li>들은 말은 고치지 않고 받아 적습니다. 누구(가명), 언제, 어디서를 함께 적습니다.</li>
+<li>들은 말이 내 문제 문장과 어디서 같고 어디서 다른지 한 줄씩 씁니다.</li>
+</ol>
+<div class="check"><b>확인</b>받아 적은 말이 따옴표 안에 있고, 같은 곳과 다른 곳이 한 줄씩 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<p><b>누구·언제·어디서</b>: 같은 반 직장인 학생 B(가명), 3월 둘째 주 수요일, 수업 쉬는 시간</p>
+<p><b>들은 말</b>: "복습은 거의 못 해요. 대신 수업 오는 지하철에서 지난 슬라이드를 10분 봐요. 그것만 해도 앞부분은 따라가져요."</p>
+<p><b>같은 곳</b>: 평일에 복습할 시간을 따로 내지 못한다.</p>
+<p><b>다른 곳</b>: 주말에 몰아서 하지 않고, 수업 오는 길 10분을 쓴다.</p>
+<p>그래서 문제가 바뀝니다. '복습할 시간이 없다'가 아니라 '짧은 시간에 볼 자료가 한곳에 없다'일 수 있습니다. 이 한 마디는 AI와 나눈 대화에서는 나오지 않았습니다. STEP 7 문제정의서의 1번 문장은 이 말을 반영해 씁니다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s6">이 단계 완료</button>
 
-<h2>Part 4. 문제정의서 양식</h2>
-<p>아래를 복사해 구글 문서에 붙여 넣고 채웁니다.</p>
-<div class="code"><button type="button">복사</button><pre># 문제정의서 (2주차)&#10;이름:            학번:&#10;&#10;## 1. 한 문장 문제&#10;[누가]가 [어떤 상황에서] [무엇 때문에] [어떤 손해]를 본다.&#10;→&#10;&#10;## 2. 이 문제를 겪는 사람&#10;- 누구(가명):&#10;- 하는 일과 상황:&#10;- 지금은 어떻게 버티고 있나:&#10;- 가장 큰 불만:&#10;&#10;## 3. 문제 나누기 (지금의 순서)&#10;| 단계 | 하는 사람 | 걸리는 시간 | 막히는 이유 |&#10;| ① |  |  |  |&#10;| ② |  |  |  |&#10;| ③ |  |  |  |&#10;가장 힘든 단계:&#10;&#10;## 4. 같은 모양의 문제 (패턴)&#10;- 다른 곳에서 본 비슷한 문제:&#10;- 공통점 한 줄:&#10;&#10;## 5. 뼈대만 남기기 (추상화)&#10;- 뺀 것:&#10;- 남긴 뼈대:&#10;&#10;## 6. 새로운 순서 (절차 설계)&#10;①&#10;②&#10;③&#10;&#10;## 7. 맡김 표&#10;| 단계 | AI에 맡김 / 내가 남김 | 이유 |&#10;|  |  |  |&#10;&#10;## 8. 증거&#10;- 직접 보거나 들은 것 (누구 · 언제 · 무엇):&#10;- AI가 말했지만 아직 확인하지 못한 것:</pre></div>
+<h2>Part 4. 문제정의서 쓰기</h2>
+<div class="stephead"><span class="no">STEP 7</span><span class="t">문제정의서 채우기</span><span class="tm">20분</span></div>
+<ol class="do">
+<li>아래 [복사]를 눌러 구글 문서에 붙여 넣습니다.</li>
+<li>STEP 1~6에서 쓴 것을 칸마다 옮겨 채웁니다.</li>
+<li>8번 증거에는 직접 듣거나 본 것과, AI가 말했지만 확인하지 못한 것을 나눠 씁니다.</li>
+</ol>
+<div class="code"><div class="lb">📋 구글 문서에 붙여 넣기</div><button type="button">복사</button><pre># 문제정의서 (2주차)&#10;이름:            학번:&#10;&#10;## 1. 한 문장 문제&#10;[누가]가 [어떤 상황에서] [무엇 때문에] [어떤 손해]를 본다.&#10;→&#10;&#10;## 2. 이 문제를 겪는 사람&#10;- 누구(가명):&#10;- 하는 일과 상황:&#10;- 지금은 어떻게 버티고 있나:&#10;- 가장 큰 불만:&#10;&#10;## 3. 문제 나누기 (지금의 순서)&#10;| 단계 | 하는 사람 | 걸리는 시간 | 막히는 이유 |&#10;| ① |  |  |  |&#10;| ② |  |  |  |&#10;| ③ |  |  |  |&#10;가장 힘든 단계:&#10;&#10;## 4. 같은 모양의 문제 (패턴)&#10;- 다른 곳에서 본 비슷한 문제:&#10;- 공통점 한 줄:&#10;&#10;## 5. 뼈대만 남기기 (추상화)&#10;- 뺀 것:&#10;- 남긴 뼈대:&#10;&#10;## 6. 새로운 순서 (절차 설계)&#10;①&#10;②&#10;③&#10;&#10;## 7. 맡김 표&#10;| 단계 | AI에 맡김 / 내가 남김 | 이유 |&#10;|  |  |  |&#10;&#10;## 8. 증거&#10;- 직접 보거나 들은 것 (누구 · 언제 · 무엇):&#10;- AI가 말했지만 아직 확인하지 못한 것:</pre></div>
+<div class="check"><b>확인</b>1번 문장이 STEP 6에서 들은 말을 반영했고, 8번의 두 칸이 모두 채워졌으면 됩니다.</div>
+<details class="ans"><summary>정답 보기 · 다 채운 문제정의서</summary><div class="in">
+<div class="code" style="margin-top:10px"><pre># 문제정의서 (2주차)&#10;이름: 한서윤(가명)       학번: (예시)&#10;&#10;## 1. 한 문장 문제&#10;야간 수업을 듣는 직장인 학생이 평일 퇴근 뒤 복습할 힘이 없고, 수업 오는 길에 볼 자료가 LMS·단톡방·메일에 흩어져 있어서, 다음 수업 앞부분 30분을 따라가지 못한다.&#10;&#10;## 2. 이 문제를 겪는 사람&#10;- 누구(가명): 한서윤, 같은 반 학생 B&#10;- 하는 일과 상황: 회사원, 수요일 18:15 야간 수업&#10;- 지금은 어떻게 버티고 있나: 주말에 몰아서 복습(나), 지하철 10분(B)&#10;- 가장 큰 불만: 자료를 찾다가 짧은 시간이 다 간다&#10;&#10;## 3. 문제 나누기 (지금의 순서)&#10;| 단계 | 하는 사람 | 걸리는 시간 | 막히는 이유 |&#10;| ① 수업 자료 찾기 | 나 | 15분 | 세 곳에 흩어짐 |&#10;| ② 지난 수업 떠올리기 | 나 | 20분 | 필기가 사진으로만 있음 |&#10;| ③ 복습하기 | 나 | 60분 | 평일엔 힘이 없음 |&#10;가장 힘든 단계: ① 자료 찾기 (STEP 6에서 바뀜)&#10;&#10;## 4. 같은 모양의 문제 (패턴)&#10;- 다른 곳에서 본 비슷한 문제: 동아리 총무가 회비 낸 사람을 단체방·계좌·명단에서 맞춰 본다&#10;- 공통점 한 줄: 여러 곳에 흩어진 것을 한 사람이 모아야 한다&#10;&#10;## 5. 뼈대만 남기기 (추상화)&#10;- 뺀 것: 과목 이름, 회사 이름, 요일&#10;- 남긴 뼈대: 흩어진 자료 → 한 곳에 모으기 → 10분 분량으로 줄이기 → 이동 중에 보기&#10;&#10;## 6. 새로운 순서 (절차 설계)&#10;① 수업이 끝나면 그날 자료를 폴더 하나에 모은다&#10;② AI로 10분 분량 요약을 만든다&#10;③ 요약을 슬라이드와 대조해 틀린 곳을 고친다&#10;④ 다음 수업 가는 길에 본다&#10;&#10;## 7. 맡김 표&#10;| 단계 | AI에 맡김 / 내가 남김 | 이유 |&#10;| ② 요약 만들기 | AI에 맡김 | 틀리면 슬라이드와 대조해 알아챌 수 있다 |&#10;| ③ 대조하기 | 내가 남김 | 틀린 요약으로 공부하면 손해는 내가 본다 |&#10;&#10;## 8. 증거&#10;- 직접 보거나 들은 것: 학생 B, 3월 둘째 주 수요일 쉬는 시간, "지하철에서 지난 슬라이드를 10분 봐요. 그것만 해도 앞부분은 따라가져요."&#10;- AI가 말했지만 아직 확인하지 못한 것: "직장인 학생 대부분이 복습을 못 한다." 근거를 찾지 못했고, 물어본 사람은 한 명뿐이다.</pre></div>
+</div></details>
+<button type="button" class="donebtn" data-s="s7">이 단계 완료</button>
 
 <h2>Part 5. 이번 주 기록</h2>
+<div class="stephead"><span class="no">STEP 8</span><span class="t">기록 질문 네 개에 답하기</span><span class="tm">10분</span></div>
 <p>매주 같은 질문에 답합니다. 평가에서 보는 것은 AI가 낸 결과가 아니라 이 기록입니다.</p>
-<div class="code"><button type="button">복사</button><pre>## 2주차 기록&#10;1. AI에게 처음 물은 말 (그대로 붙여 넣기):&#10;&#10;2. 바꿔 물은 말과 바꾼 이유:&#10;&#10;3. AI의 답 가운데 원문이나 사람에게 확인한 곳 (무엇으로 확인했나):&#10;&#10;4. 맡김 질문에 대한 내 답 한 줄&#10;   문제를 고르는 일도 AI에 맡길 수 있을까?&#10;   →</pre></div>
+<div class="code"><div class="lb">📋 구글 문서에 붙여 넣기</div><button type="button">복사</button><pre>## 2주차 기록&#10;1. AI에게 처음 물은 말 (그대로 붙여 넣기):&#10;&#10;2. 바꿔 물은 말과 바꾼 이유:&#10;&#10;3. AI의 답 가운데 원문이나 사람에게 확인한 곳 (무엇으로 확인했나):&#10;&#10;4. 맡김 질문에 대한 내 답 한 줄&#10;   문제를 고르는 일도 AI에 맡길 수 있을까?&#10;   →</pre></div>
+<div class="check"><b>확인</b>1번에 처음 물은 말이 고치지 않은 그대로 있고, 3번에 무엇으로 확인했는지가 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<p><b>1. 처음 물은 말</b>: "직장인이 복습 잘하는 방법 알려줘"</p>
+<p><b>2. 바꿔 물은 말과 이유</b>: STEP 3의 질문으로 바꿨다. 처음 질문에는 방법이 열 가지 나왔는데, 퇴근 뒤와 주말 회사 일이라는 내 상황에 맞는 것이 없었다. 방법보다 내 문제가 무엇인지가 먼저였다.</p>
+<p><b>3. 확인한 곳</b>: AI가 "직장인 학생 대부분이 복습을 못 한다"고 했는데 근거가 없었다. 같은 반 학생 한 명에게 물었고, 그 학생은 지하철 10분으로 버티고 있었다. 한 명이라서 '대부분'인지는 아직 모른다.</p>
+<p><b>4. 맡김 질문에 대한 내 답</b>: 문제를 고르는 일은 맡기지 못했다. AI는 내 주말과 친구의 지하철 10분을 몰랐다. 내가 고른 문제의 빈 곳을 찾는 일은 맡길 수 있었다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s8">이 단계 완료</button>
+
+<div class="stephead"><span class="no">STEP 9</span><span class="t">마무리 점검</span><span class="tm">5분</span></div>
+<ul class="box">
+<li><label><input type="checkbox">불편 다섯 개를 AI 없이 적었다.</label></li>
+<li><label><input type="checkbox">문제 문장에 누가 · 상황 · 이유 · 손해 네 칸이 다 있다.</label></li>
+<li><label><input type="checkbox">AI 지적 가운데 받아들이지 않은 것과 그 이유를 적었다.</label></li>
+<li><label><input type="checkbox">'추정' 칸을 고치거나 '물어볼 것'으로 표시했다.</label></li>
+<li><label><input type="checkbox">맡김 표의 모든 단계에 이유가 있다.</label></li>
+<li><label><input type="checkbox">사람 한 명에게 들은 말을 고치지 않고 적었다.</label></li>
+<li><label><input type="checkbox">문제정의서와 기록을 한 파일로 저장했다.</label></li>
+</ul>
+<button type="button" class="donebtn" data-s="s9">이 단계 완료</button>
 
 <h2>이번 주 과제</h2>
 <ul class="hw">
@@ -188,10 +375,26 @@ footer{max-width:780px;margin:0 auto;padding:18px 20px 40px;font-size:13px;color
 <tr><td>결과 검증</td><td>AI가 제시한 사실을 독립적인 자료로 확인했는가</td><td>문제정의서 8번, 기록 3번</td></tr>
 </table>
 
-<h3>더 볼 자료</h3>
-<ul class="tight">
-<li>Y Combinator, <a href="https://www.ycombinator.com/library/8g-how-to-get-startup-ideas" target="_blank" rel="noopener">How to Get Startup Ideas</a> (영어): 아이디어를 문제에서 출발시키는 방법</li>
-<li>Strategyzer, <a href="https://www.strategyzer.com/library/the-value-proposition-canvas" target="_blank" rel="noopener">The Value Proposition Canvas</a> (영어): 사람이 하려는 일, 겪는 불편, 바라는 것을 나눠 보는 틀</li>
+<h2>함께 볼 책 · 글 · 자료</h2>
+<p class="why">영어 글은 AI 번역으로 읽어도 됩니다. 다만 번역에서 한 문단을 골라 원문과 맞춰 보고, 다르게 옮긴 곳이 있으면 기록 3번에 적습니다.</p>
+<h3>책</h3>
+<ul class="ref">
+<li><div class="bib">토마스 웨델 웨델스보그, 『리프레이밍』, 박정은 옮김, 청림출판, 2022 <small>원제 What's Your Problem?, 2020</small></div><p>이번 주의 책입니다. 문제를 다시 쓰는 방법(리프레이밍)을 회사 사례로 보여 줍니다. Part 1의 느린 엘리베이터 이야기가 이 저자의 것입니다. <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=294398313" target="_blank" rel="noopener">책 정보</a></p></li>
+<li><div class="bib">조지 폴리아, 『어떻게 문제를 풀 것인가?』, 우정호 옮김, 교우사, 2005 <small>원제 How to Solve It, 1945</small></div><p>문제 해결을 '이해하기, 계획 세우기, 실행하기, 되돌아보기' 네 단계로 나눈 고전입니다. 수학책이지만 첫 단계 '문제 이해하기'에서 던지는 질문들은 어떤 문제에도 씁니다. <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=390671" target="_blank" rel="noopener">책 정보</a></p></li>
+<li><div class="bib">이선 몰릭, 『듀얼 브레인』, 신동숙 옮김, 상상스퀘어, 2025 <small>원제 Co-Intelligence, 2024</small></div><p>무엇을 AI에 맡기고 무엇을 내가 할지, 학기 내내 쓰는 맡김 질문의 배경이 되는 책입니다. 저자는 STEP 5에 나온 BCG 실험의 공동 연구자입니다. <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=358739031" target="_blank" rel="noopener">책 정보</a></p></li>
+</ul>
+<h3>기사 · 논문</h3>
+<ul class="ref">
+<li><div class="bib">Thomas Wedell-Wedellsborg, "Are You Solving the Right Problems?" <small>Harvard Business Review, 2017년 1·2월호 · 영어</small></div><p>느린 엘리베이터 이야기의 원문입니다. 회사들은 문제를 푸는 데는 능숙하지만 맞는 문제를 고르는 데 약하다는 주장입니다. <a href="https://hbr.org/2017/01/are-you-solving-the-right-problems" target="_blank" rel="noopener">읽기</a></p></li>
+<li><div class="bib">Clayton M. Christensen 외, "Know Your Customers' 'Jobs to Be Done'" <small>Harvard Business Review, 2016년 9월호 · 영어</small></div><p>사람들은 제품을 사는 것이 아니라 어떤 일을 해결하려고 제품을 '고용'한다는 주장입니다. 같은 밀크셰이크를 사도 손님마다 해결하려는 일이 달랐다는 이야기가 나옵니다. 문제정의서 2번 '이 문제를 겪는 사람'을 쓸 때 도움이 됩니다. <a href="https://hbr.org/2016/09/know-your-customers-jobs-to-be-done" target="_blank" rel="noopener">읽기</a></p></li>
+<li><div class="bib">Fabrizio Dell'Acqua 외, "Navigating the Jagged Technological Frontier" <small>하버드경영대학원 워킹페이퍼 24-013, 2023 · 영어</small></div><p>STEP 5 참고 상자의 실험입니다. AI가 잘하는 일과 못하는 일의 경계가 울퉁불퉁하다는 뜻으로 '들쭉날쭉한 경계(jagged frontier)'라는 말을 썼습니다. 초록만 읽어도 됩니다. <a href="https://www.hbs.edu/faculty/Pages/item.aspx?num=64700" target="_blank" rel="noopener">초록 읽기</a></p></li>
+<li><div class="bib">Jeannette M. Wing, "Computational Thinking" <small>Communications of the ACM 49(3), 2006 · 영어 · 3쪽</small></div><p>컴퓨팅 사고가 프로그래머만이 아니라 모든 사람의 기본기라는 주장을 처음 크게 펼친 글입니다. 이 과목 이름의 '디지털 사고'가 여기서 왔습니다. <a href="https://www.cs.columbia.edu/~wing/publications/Wing06.pdf" target="_blank" rel="noopener">PDF</a></p></li>
+</ul>
+<h3>자료 · 링크</h3>
+<ul class="ref">
+<li><div class="bib">BBC Bitesize, "Introduction to computational thinking" <small>영어</small></div><p>분해, 패턴 인식, 추상화, 알고리즘을 짧은 예로 설명합니다. 이번 주 다섯 도구 가운데 넷이 여기 있습니다. <a href="https://www.bbc.co.uk/bitesize/guides/zp92mp3/revision/1" target="_blank" rel="noopener">열기</a></p></li>
+<li><div class="bib">Quote Investigator, "I Would Spend 55 Minutes Defining the Problem…" <small>영어</small></div><p>Part 1 검증 연습의 정답 출처입니다. 유명한 말의 출처를 어떻게 거슬러 올라가는지 보여 주는 본보기입니다. <a href="https://quoteinvestigator.com/2014/05/22/solve/" target="_blank" rel="noopener">열기</a></p></li>
+<li><div class="bib">Strategyzer, "The Value Proposition Canvas" <small>영어</small></div><p>사람이 하려는 일, 겪는 불편, 바라는 것을 나눠 보는 틀입니다. 문제정의서 2번을 더 자세히 쓰고 싶을 때 씁니다. <a href="https://www.strategyzer.com/library/the-value-proposition-canvas" target="_blank" rel="noopener">열기</a></p></li>
 </ul>
 
 <h2>다음 주 예고</h2>
@@ -209,6 +412,23 @@ var old=function(){var a=document.createElement('textarea');a.value=t;a.setAttri
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,old)}else{old()}
 });
 });
+(function(){
+var KEY='kku-ai-week02',done=[];
+try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+var btns=document.querySelectorAll('.donebtn'),n=btns.length;
+function paint(){
+btns.forEach(function(b){var on=done.indexOf(b.getAttribute('data-s'))>-1;b.classList.toggle('on',on);b.textContent=on?'완료함 ✓':'이 단계 완료'});
+document.getElementById('prog').textContent=done.length+' / '+n;
+document.getElementById('bar').style.width=(n?done.length/n*100:0)+'%';
+}
+btns.forEach(function(b){b.addEventListener('click',function(){
+var s=b.getAttribute('data-s'),i=done.indexOf(s);
+if(i>-1){done.splice(i,1)}else{done.push(s)}
+try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+paint();
+})});
+paint();
+})();
 </script>
 </body>
 </html>
