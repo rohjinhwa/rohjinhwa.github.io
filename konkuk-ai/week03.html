@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>3주차 · AI는 문제를 어떻게 처리할까? | 건국대학교 인공지능과 디지털 사고</title>
+<style>
+:root{--ink:#1a1a1a;--sub:#555;--line:#d9d9d9;--soft:#f5f5f3;--accent:#1d4d3a;--mark:#fff1a8}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.75;font-size:17px;word-break:keep-all}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header.top .in{max-width:780px;margin:0 auto;padding:10px 20px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+header.top a{text-decoration:none;color:var(--ink);font-weight:600}
+header.top .prog{font-size:13px;color:var(--sub);white-space:nowrap}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:3px;width:0;background:var(--accent);transition:width .3s}
+main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
+.draft{border:1px solid var(--ink);padding:10px 14px;font-size:14px;margin-bottom:28px}
+.week{font-size:14px;letter-spacing:.08em;color:var(--sub)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--sub);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:22px}
+.meta b{color:var(--ink);font-weight:600}
+.goal{display:grid;grid-template-columns:90px 1fr;gap:6px 14px;background:var(--soft);padding:14px 18px;margin:0 0 22px;font-size:16px}
+.goal b{font-size:14px;color:var(--sub);padding-top:1px}
+.ask{border-left:4px solid var(--accent);padding:6px 0 6px 16px;margin:26px 0}
+.ask .k{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.ask .v{font-size:21px;font-weight:700;line-height:1.45}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 10px}
+.how div{border:1px solid var(--line);padding:10px 12px;font-size:15px}
+.how b{display:block;font-size:15px;margin-bottom:2px}
+h2{font-size:22px;margin:46px 0 10px;padding-top:12px;border-top:2px solid var(--ink)}
+h3{font-size:18px;margin:28px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.formula{border:1px solid var(--ink);padding:10px 14px;font-weight:600;margin:10px 0}
+.ex{font-size:15px;color:var(--sub);margin:4px 0 14px}
+.ex b{color:var(--ink)}
+details{border:1px solid var(--line);padding:8px 12px;margin:6px 0}
+details summary{cursor:pointer}
+details.q p{margin:6px 0 2px;color:var(--accent);font-weight:600}
+.stephead{display:flex;align-items:baseline;gap:12px;margin:38px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.stephead .no{font-size:13px;font-weight:700;color:#fff;background:var(--accent);padding:2px 8px;white-space:nowrap}
+.stephead .t{font-size:19px;font-weight:700;line-height:1.4}
+.stephead .tm{font-size:13px;color:var(--sub);white-space:nowrap;margin-left:auto}
+.why{font-size:15px;color:var(--sub);margin:4px 0 8px}
+ol.do{margin:6px 0 10px;padding-left:22px}
+ol.do li{margin:3px 0}
+.check{border-left:4px solid var(--accent);background:var(--soft);padding:8px 14px;margin:10px 0;font-size:15px}
+.check b,.tip b{margin-right:6px}
+.tip{border:1px dashed var(--sub);padding:8px 14px;margin:10px 0;font-size:15px}
+details.ans{border:1px solid var(--accent);padding:0;margin:12px 0}
+details.ans summary{padding:9px 14px;font-weight:700;color:var(--accent);list-style:none}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary:before{content:"▸ "}
+details.ans[open] summary:before{content:"▾ "}
+details.ans .in{padding:4px 16px 12px;border-top:1px solid var(--line);font-size:16px}
+details.ans .who{font-size:13px;color:var(--sub);margin:8px 0}
+details.ans .ai{background:var(--soft);padding:10px 14px;margin:8px 0;font-size:15px}
+details.ans .ai .lb{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+.bad{color:#7a2e2e}
+mark{background:var(--mark);color:inherit;padding:0 2px}
+.code{position:relative;margin:8px 0 14px}
+.code .lb{font-size:13px;color:var(--sub);margin-bottom:4px}
+.code pre{background:var(--soft);border:1px solid var(--line);padding:14px 16px;margin:0;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,"Apple SD Gothic Neo",monospace;font-size:14.5px;line-height:1.65}
+.code button{position:absolute;top:28px;right:8px;font-size:13px;padding:3px 10px;border:1px solid var(--ink);background:#fff;cursor:pointer}
+.code button.done{background:var(--ink);color:#fff}
+.donebtn{display:inline-block;margin:6px 0 4px;font-size:14px;padding:6px 14px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;font-weight:600}
+.donebtn.on{background:var(--accent);color:#fff}
+ul.tight{margin:6px 0 14px;padding-left:22px}
+ul.box{list-style:none;padding:0;margin:8px 0 12px}
+ul.box li{margin:5px 0}
+ul.box input{margin-right:8px;transform:scale(1.15)}
+.hw li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--ink);padding:0 6px;margin-right:6px;vertical-align:2px}
+.ref{margin:6px 0 16px;padding:0;list-style:none}
+.ref li{padding:10px 0;border-bottom:1px solid var(--line)}
+.ref .bib{font-weight:600}
+.ref .bib small{font-weight:400;color:var(--sub)}
+.ref p{margin:3px 0 0;font-size:15px;color:var(--sub)}
+nav.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
+nav.pager .off{color:#999}
+footer{max-width:780px;margin:0 auto;padding:18px 20px 40px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+@media (max-width:560px){body{font-size:16px}h1{font-size:25px}.ask .v{font-size:19px}.how{grid-template-columns:1fr}.goal{grid-template-columns:72px 1fr}.stephead{flex-wrap:wrap}.stephead .tm{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a href="index.html">건국대학교 · 인공지능과 디지털 사고</a><span class="prog">진행 <b id="prog">0 / 8</b> 단계 · <a href="../" style="font-weight:400">노진화 강의자료실</a></span></div><div class="bar"><i id="bar"></i></div></header>
+<main>
+
+<div class="draft">견본: 1~3주차를 채운 시안입니다. 예시 인물, 제출처, 날짜는 수강생과 학교 일정이 정해지면 바꿉니다. 화면 캡처는 수업에서 쓸 AI 도구가 정해지면 넣습니다.</div>
+
+<div class="week">WEEK 03 · 공통 · 따라하기</div>
+<h1>AI는 문제를 어떻게 처리할까?</h1>
+<div class="meta">
+<span><b>도구</b> 생성형 AI 하나(쓰던 것), 구글 문서, 휴대폰 계산기</span>
+<span><b>난이도</b> ★☆☆</span>
+<span><b>수업</b> 135분</span>
+</div>
+
+<div class="goal">
+<b>목표</b><span>2주차에 만든 '새로운 순서'를 입력 → 처리 → 출력의 흐름으로 다시 그리고, AI에게 줄 지시문으로 바꿉니다.</span>
+<b>준비물</b><span>2주차 문제정의서(특히 6번 '새로운 순서'), 쓰던 생성형 AI, 휴대폰 계산기</span>
+<b>결과물</b><span>처리 흐름표 1장 + AI 지시문 1개 + 이번 주 기록(질문 네 개)</span>
+</div>
+
+<div class="ask"><div class="k">이번 주의 맡김 질문</div><div class="v">AI에게 일을 맡기려면, 무엇을 얼마나 자세히 말해야 할까?</div></div>
+
+<h3 style="margin-top:8px">따라 하는 법</h3>
+<div class="how">
+<div><b>① 순서대로 합니다</b>STEP마다 '할 일'을 위에서부터 합니다.</div>
+<div><b>② 복사합니다</b>[복사]를 눌러 AI 입력창에 붙여 넣습니다. <mark>노란 칸</mark>은 내 내용으로 바꿉니다.</div>
+<div><b>③ 맞춰 봅니다</b>내 답을 쓴 뒤 [정답 보기]를 엽니다. 끝나면 [이 단계 완료]를 누릅니다. 진행은 이 브라우저에 저장됩니다.</div>
+</div>
+<p class="why">[정답 보기]에는 2주차의 한서윤(가명, 회사원, 야간 수업) 학생이 자기 문제정의서로 같은 STEP을 해 본 예시가 들어 있습니다. 2주차 문제정의서를 옆에 열어 두고 시작합니다.</p>
+
+<h2>이번 주에 할 일</h2>
+<p>지난주에 풀 문제를 정하고 새로운 순서를 적었습니다. 이번 주에는 그 순서를 컴퓨터와 AI가 다룰 수 있는 모양으로 바꿉니다. 사람에게는 "적당히 줄여 줘"로 충분합니다. 기계에게는 무엇을 받아서(입력), 어떤 규칙으로 다루고(처리), 무엇을 내놓을지(출력)를 말해야 합니다.</p>
+<p>컴퓨터는 사람처럼 이해해서 답하지 않습니다. 정해진 입력을 정해진 절차로 처리해 결과를 냅니다. 생성형 AI의 답도 데이터와 계산으로 만들어진 결과입니다. 오늘은 이 차이를 손으로 확인합니다.</p>
+
+<h2>Part 1. 컴퓨터는 원래 사람이었다</h2>
+<p>1935년 9월, 미국 버지니아주의 랭글리 연구소에 수학을 전공한 여성 다섯 명이 '컴퓨터 풀'이라는 부서로 출근했습니다. 이 연구소는 NASA의 전신인 미국 항공자문위원회(NACA)의 중심 연구소였습니다. 이들의 직함이 '컴퓨터'였습니다. 전자 컴퓨터가 나오기 전에 컴퓨터는 기계가 아니라, 손으로 계산하는 사람을 부르는 직업 이름이었습니다.</p>
+<p>이들은 풍동 실험에서 나온 숫자를 읽고, 계산자와 계산기로 손으로 계산하고, 결과를 모눈종이에 그렸습니다. 계산이 끝나면 정확한지 다시 확인한 뒤 엔지니어에게 돌려보냈습니다. 일이 늘면서 사람도 늘어, 1946년에는 이 부서가 길러 낸 여성 계산원이 400명쯤 되었습니다.</p>
+<p>전자 컴퓨터가 들어오자 이들은 프로그래밍도 맡았습니다. 1947년 NACA가 들여온 커다란 벨 전자 컴퓨터에는 따로 계산 팀이 붙었고, 사라 불럭이 이끈 이 팀이 기계를 프로그래밍했습니다. 손으로 계산하던 사람들이 이번에는 기계가 따를 순서를 적는 사람이 되었습니다.</p>
+<p>기계가 할 수 있는 것은 <b>종이에 순서로 적을 수 있는 계산</b>입니다. 무엇을 받아서, 어떤 순서로 다루고, 무엇을 넘기는지 적을 수 있으면 기계가 따릅니다. 이렇게 적어 놓은 순서를 알고리즘이라고 부릅니다. 이 말은 9세기 바그다드의 학문 기관 '지혜의 집'에서 일한 수학자 알콰리즈미의 이름에서 왔습니다. 알고리즘은 컴퓨터보다 천 년 먼저 있었습니다. 이번 주에 하는 일이 랭글리의 계산원들이 한 일과 같습니다. 내 일을 기계가 따를 수 있는 순서로 적습니다.</p>
+<p class="why">출처: Sarah A. Loff, "When the Computer Wore a Skirt: Langley's Computers, 1935–1970", NASA, 2016 · MacTutor History of Mathematics(세인트앤드루스대학교), "Al-Khwarizmi".</p>
+
+<h2>Part 2. 입력 → 처리 → 출력</h2>
+<h3>지하철 개찰구로 보기</h3>
+<div class="formula">입력: 교통카드를 댄다 → 처리: 남은 금액이 요금보다 많은가? → 출력: 문이 열리고 남은 금액이 뜬다 / 경고음이 나고 문이 안 열린다</div>
+<p>개찰구는 카드에 얼마가 있는지 '이해'하지 않습니다. 남은 금액과 요금을 비교하는 규칙 하나를 따를 뿐입니다. 규칙이 정해져 있으니 같은 카드를 대면 늘 같은 결과가 나옵니다.</p>
+
+<h3>컴퓨터의 네 부분</h3>
+<p>컴퓨터는 이 흐름을 네 부분으로 나눠 합니다. 손에 든 휴대폰도 같습니다.</p>
+<table>
+<tr><th style="width:18%">부분</th><th>하는 일</th><th>휴대폰에서</th></tr>
+<tr><td>입력장치</td><td>바깥의 정보를 받는다</td><td>터치 화면, 마이크, 카메라</td></tr>
+<tr><td>처리장치</td><td>정해진 명령대로 계산하고 비교한다</td><td>AP라고 부르는 중앙 칩</td></tr>
+<tr><td>기억장치</td><td>처리할 것과 처리한 것을 담아 둔다</td><td>메모리, 저장 공간</td></tr>
+<tr><td>출력장치</td><td>결과를 바깥으로 내보낸다</td><td>화면, 스피커, 진동</td></tr>
+</table>
+<p>이 네 부분처럼 손으로 만질 수 있는 기계가 <b>하드웨어</b>입니다. 하드웨어에게 무엇을 어떤 순서로 할지 알려 주는 명령의 묶음이 <b>소프트웨어</b>입니다. 앱도, 운영체제도, 생성형 AI도 소프트웨어입니다.</p>
+
+<h3>연습: 입력일까, 처리일까, 출력일까?</h3>
+<p class="why">먼저 답해 본 뒤 눌러서 확인합니다.</p>
+<details class="q"><summary>① 음성 비서에게 "내일 날씨 알려 줘"라고 말한다.</summary><p>입력. 마이크가 소리를 받습니다.</p></details>
+<details class="q"><summary>② 엘리베이터가 부른 층과 가장 가까운 칸을 고른다.</summary><p>처리. 칸들의 위치를 비교하는 규칙입니다.</p></details>
+<details class="q"><summary>③ 내비게이션이 "300미터 앞에서 오른쪽입니다"라고 말한다.</summary><p>출력. 처리 결과를 소리로 내보냅니다.</p></details>
+<details class="q"><summary>④ 자판기가 넣은 돈과 음료값을 비교한다.</summary><p>처리. 개찰구와 같은 모양의 규칙입니다.</p></details>
+<details class="q"><summary>⑤ 생성형 AI의 답이 화면에 한 글자씩 나타난다.</summary><p>출력. 한 글자씩 나오는 까닭은 Part 3에서 봅니다.</p></details>
+
+<h3>절차를 만드는 세 가지 블록</h3>
+<table>
+<tr><th style="width:18%">블록</th><th>뜻</th><th>예</th></tr>
+<tr><td>순서</td><td>위에서부터 차례대로 한다</td><td>물을 붓는다. 불을 켠다.</td></tr>
+<tr><td>조건</td><td>만약 ~이면 이렇게, 아니면 저렇게 한다</td><td>만약 계란이 있으면 넣는다.</td></tr>
+<tr><td>반복</td><td>~할 때까지 되풀이한다</td><td>물이 끓을 때까지 기다린다.</td></tr>
+</table>
+<p>세상의 거의 모든 프로그램은 이 세 블록의 조합입니다. 반복에는 꼭 <b>멈추는 조건</b>이 있어야 합니다. 멈추는 조건이 없는 반복은 끝나지 않습니다.</p>
+
+<h2>Part 3. 같은 입력, 다른 출력</h2>
+<p>계산기에 37×48을 넣으면 오늘도 내일도 1776이 나옵니다. 계산하는 절차가 정해져 있기 때문입니다. 생성형 AI는 다르게 일합니다. 앞에 나온 말을 보고, 다음에 올 말 조각(토큰)이 무엇일지 확률을 계산해서 하나씩 고릅니다. 답이 한 글자씩 나타나는 까닭입니다. 그리고 고를 때마다 확률이 높은 후보 가운데 하나를 고르기 때문에, 같은 질문에도 답이 달라질 수 있습니다.</p>
+<p>그래서 생성형 AI의 답은 '이해해서 낸 정답'이 아니라 '그럴듯한 다음 말을 이어 붙인 결과'로 다룹니다. 계산기의 결과는 확인하지 않아도 되지만, AI의 결과는 확인합니다. 무엇을 보고 그런 확률을 배웠는지는 4주차에서 다룹니다.</p>
+<p class="why">출처: Google for Developers, Machine Learning Crash Course, "Introduction to Large Language Models"(언어 모델은 더 긴 글 안에서 어떤 토큰이 나올 확률을 추정한다).</p>
+
+<h2>Part 4. 따라하기: 내 순서를 처리 흐름으로</h2>
+<p>STEP 1은 몸풀기, STEP 2부터는 2주차 문제정의서로 합니다.</p>
+
+<div class="stephead"><span class="no">STEP 1</span><span class="t">글자 그대로 따르는 로봇에게 라면 끓이기 시키기</span><span class="tm">15분</span></div>
+<p class="why">사람은 빈 곳을 상식으로 채웁니다. 기계는 적힌 대로만 합니다. 그 차이를 먼저 겪어 봅니다.</p>
+<ol class="do">
+<li>AI 없이 라면 끓이는 순서를 8줄 이내로 적습니다. 조건 하나, 반복 하나를 넣습니다.</li>
+<li>쓰던 AI에 아래 상자를 붙여 넣고 <mark>노란 칸</mark>에 내 순서를 넣습니다.</li>
+<li>AI가 멈춘 곳을 고쳐 둘째 판을 씁니다.</li>
+</ol>
+<div class="code"><div class="lb">📋 AI 입력창에 붙여 넣기 · 노란 칸을 바꿉니다</div><button type="button">복사</button><pre>너는 적힌 글자 그대로만 움직이는 로봇이야. 상식으로 빈 곳을 채우지 마.&#10;아래 순서를 한 줄씩 따라 하면서,&#10;1. 무엇을 해야 할지 몰라 멈추게 되는 곳&#10;2. 두 가지 이상으로 읽히는 곳&#10;3. 끝나지 않을 수 있는 반복&#10;을 모두 찾아 줘. 고친 순서는 쓰지 마.&#10;&#10;순서:&#10;<mark>[내 라면 끓이기 순서]</mark></pre></div>
+<div class="check"><b>확인</b>첫째 판과 둘째 판이 있고, 둘째 판에 멈추는 조건이 붙은 반복이 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<p><b>첫째 판</b></p>
+<ol>
+<li>냄비에 물을 적당히 붓는다.</li>
+<li>물을 끓인다.</li>
+<li>끓으면 면과 스프를 넣는다.</li>
+<li>만약 계란이 있으면 넣는다.</li>
+<li>다 익으면 불을 끈다.</li>
+</ol>
+<div class="ai"><span class="lb">AI 답 예시 · 줄인 것입니다. 실제 답은 물을 때마다 다릅니다.</span>
+1. 멈추는 곳: 냄비가 어디 있는지 없습니다. '물을 끓인다'에서 불을 켜는 방법이 없습니다. 라면 봉지를 뜯는 단계가 없습니다.<br>
+2. 두 가지로 읽히는 곳: '적당히'가 몇 밀리리터인지 모릅니다. 4번의 계란은 깨서 넣는지 통째로 넣는지 모릅니다.<br>
+3. 끝나지 않을 수 있는 반복: '끓으면'과 '다 익으면'은 끓었는지, 익었는지 판단하는 기준이 없어서 계속 기다릴 수 있습니다.</div>
+<p><b>둘째 판</b></p>
+<ol>
+<li>찬장에서 작은 냄비를 꺼내 가스레인지에 올린다.</li>
+<li>봉지 뒷면에 적힌 양만큼 물을 계량컵으로 재서 붓는다.</li>
+<li>가스레인지를 센 불로 켠다.</li>
+<li>물 표면에 큰 거품이 계속 올라올 때까지 기다린다.</li>
+<li>봉지를 뜯어 면과 스프를 넣고 타이머를 봉지에 적힌 시간으로 맞춘다.</li>
+<li>만약 계란이 있으면 깨서 넣고, 없으면 이 줄을 건너뛴다.</li>
+<li>타이머가 울리면 불을 끈다.</li>
+</ol>
+<p>'익을 때까지'를 '타이머가 울릴 때까지'로 바꾼 것이 핵심입니다. 판단을 기계가 잴 수 있는 기준으로 바꿨습니다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s1">이 단계 완료</button>
+
+<div class="stephead"><span class="no">STEP 2</span><span class="t">2주차 '새로운 순서'를 입력 · 처리 · 출력 표로</span><span class="tm">20분</span></div>
+<ol class="do">
+<li>2주차 문제정의서 6번 '새로운 순서'를 엽니다.</li>
+<li>아래 표를 구글 문서에 붙여 넣고 단계마다 칸을 채웁니다.</li>
+<li>'누가 처리'에는 나 · AI · 컴퓨터(앱) 가운데 하나를 씁니다.</li>
+<li>앞 단계의 출력이 다음 단계의 입력으로 이어지는지 화살표로 따라가 봅니다. 이어지지 않는 곳에 표시합니다.</li>
+</ol>
+<div class="code"><div class="lb">📋 구글 문서에 붙여 넣기</div><button type="button">복사</button><pre># 처리 흐름표 (3주차)&#10;| 단계 | 입력 (무엇을 받나) | 처리 (어떤 규칙으로) | 출력 (무엇을 내놓나) | 누가 처리 |&#10;| ① |  |  |  |  |&#10;| ② |  |  |  |  |&#10;| ③ |  |  |  |  |&#10;| ④ |  |  |  |  |&#10;이어지지 않는 곳:</pre></div>
+<div class="check"><b>확인</b>모든 칸이 채워져 있고, 각 단계의 출력이 다음 단계의 입력으로 이어지는지 따져 본 흔적이 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<table>
+<tr><th>단계</th><th>입력</th><th>처리</th><th>출력</th><th>누가</th></tr>
+<tr><td>① 자료 모으기</td><td>LMS · 단톡방 · 메일에 온 그날 자료</td><td>수업 날짜 이름의 폴더 하나로 옮긴다</td><td>'0317' 폴더</td><td>나</td></tr>
+<tr><td>② 요약 만들기</td><td>폴더 안의 슬라이드</td><td>10분 안에 읽을 분량으로 줄인다</td><td>요약본 1쪽</td><td>AI</td></tr>
+<tr><td>③ 대조하기</td><td>요약본 + 슬라이드</td><td>슬라이드에 없는 말, 빠진 핵심을 찾아 고친다</td><td>고친 요약본</td><td>나</td></tr>
+<tr><td>④ 보기</td><td>고친 요약본</td><td>수업 가는 지하철에서 읽는다</td><td>앞부분을 따라갈 준비</td><td>나</td></tr>
+</table>
+<p><b>이어지지 않는 곳</b>: ②의 입력 '슬라이드'. 교수님이 슬라이드를 LMS에 올리지 않는 주가 있다. 그 주에는 ①의 출력인 폴더에 슬라이드가 없다. STEP 3에서 조건을 넣는다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s2">이 단계 완료</button>
+
+<div class="stephead"><span class="no">STEP 3</span><span class="t">조건과 반복 넣기</span><span class="tm">10분</span></div>
+<ol class="do">
+<li>STEP 2에서 표시한 '이어지지 않는 곳'마다 조건을 하나씩 씁니다. <b>만약 ~이면 ~한다. 아니면 ~한다.</b></li>
+<li>되풀이해야 하는 단계가 있으면 반복으로 씁니다. <b>~할 때까지 ~한다.</b></li>
+<li>반복마다 멈추는 조건을 붙입니다. 몇 번까지 하고, 그래도 안 되면 무엇을 할지 씁니다.</li>
+</ol>
+<div class="check"><b>확인</b>조건이 하나 이상이고, 모든 반복에 멈추는 조건이 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<p><b>조건</b>: ②에서, 만약 그날 슬라이드가 폴더에 있으면 그것을 입력으로 쓴다. 없으면 수업 중에 찍은 슬라이드 사진을 입력으로 쓴다.</p>
+<p><b>반복</b>: ③에서, 요약본과 슬라이드가 다른 곳이 없을 때까지 대조하고 고친다.</p>
+<p><b>멈추는 조건</b>: 대조는 두 번까지 한다. 두 번 고쳐도 다른 곳이 세 군데 넘게 남으면 AI 요약을 버리고 슬라이드를 직접 본다.</p>
+<p>멈추는 조건을 정하다가 한 가지를 알았습니다. AI 요약이 너무 자주 틀리면 ②를 AI에 맡긴 것 자체를 다시 생각해야 합니다. 2주차 맡김 표의 판단이 여기서 다시 검토됩니다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s3">이 단계 완료</button>
+
+<div class="stephead"><span class="no">STEP 4</span><span class="t">AI에게 흐름도를 그리게 하고 내 표와 비교하기</span><span class="tm">15분</span></div>
+<ol class="do">
+<li>아래 상자를 붙여 넣고 <mark>노란 칸</mark>에 STEP 2~3의 표와 조건을 넣습니다.</li>
+<li>AI가 그린 흐름도에서 <b>AI가 더한 것</b>을 찾습니다.</li>
+<li>더한 것마다 받아들일지 버릴지 정하고 이유를 씁니다.</li>
+</ol>
+<div class="code"><div class="lb">📋 AI 입력창에 붙여 넣기 · 노란 칸을 바꿉니다</div><button type="button">복사</button><pre>아래 처리 흐름을 순서도(흐름도)로 그려 줘. 글자와 화살표로 그려도 돼.&#10;조건은 마름모 ◇로, 반복은 되돌아가는 화살표로 표시해 줘.&#10;내 표에 없는 단계나 조건을 네가 더했다면, 그림 아래에 따로 목록으로 적어 줘.&#10;&#10;<mark>[STEP 2의 표와 STEP 3의 조건 · 반복]</mark></pre></div>
+<div class="check"><b>확인</b>AI가 더한 것이 목록으로 있고, 하나하나에 '받아들임' 또는 '버림'과 이유가 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<div class="ai"><span class="lb">AI 답 예시 · 줄인 것입니다. 실제 답은 물을 때마다 다릅니다.</span>
+[수업 끝] → ① 자료를 날짜 폴더에 모으기<br>
+→ ◇ 폴더에 슬라이드가 있나? 예 → 슬라이드를 입력으로 / 아니오 → 슬라이드 사진을 입력으로<br>
+→ ② AI로 요약 만들기 → ③ 요약과 슬라이드 대조<br>
+→ ◇ 다른 곳이 없나? 아니오 → ③으로 되돌아감(최대 2번) / 예 → 다음<br>
+→ ◇ 2번 뒤에도 다른 곳이 3개 넘나? 예 → 요약을 버리고 슬라이드 직접 보기<br>
+→ ★ 요약본을 클라우드에 저장 → ④ 지하철에서 보기<br>
+→ ★ 요약의 품질을 1~5점으로 매기기<br>
+AI가 더한 것: ★ 클라우드 저장, ★ 품질 점수</div>
+<table>
+<tr><th>AI가 더한 것</th><th>판단</th><th>이유</th></tr>
+<tr><td>요약본을 클라우드에 저장</td><td>받아들임</td><td>④를 휴대폰으로 하려면 노트북의 파일이 휴대폰으로 가야 한다. 내 표에서 빠진 단계였다.</td></tr>
+<tr><td>품질을 1~5점으로 매기기</td><td>버림</td><td>점수를 매기는 기준이 없다. 기준 없는 점수는 STEP 3의 '다른 곳 세 군데'보다 흐리다.</td></tr>
+</table>
+</div></details>
+<button type="button" class="donebtn" data-s="s4">이 단계 완료</button>
+
+<div class="stephead"><span class="no">STEP 5</span><span class="t">같은 입력을 두 번 넣어 보기</span><span class="tm">10분</span></div>
+<ol class="do">
+<li>휴대폰 계산기에 37×48을 두 번 넣고 결과를 적습니다.</li>
+<li>AI에서 <b>새 대화를 두 개</b> 열고, 두 곳에 아래 질문을 똑같이 보냅니다.</li>
+<li>두 답에서 같은 곳과 다른 곳을 한 줄씩 적습니다.</li>
+</ol>
+<div class="code"><div class="lb">📋 새 대화 두 곳에 똑같이 붙여 넣기</div><button type="button">복사</button><pre>야간 수업을 듣는 직장인에게 맞는 복습 방법을 한 문장으로 추천해 줘.</pre></div>
+<div class="check"><b>확인</b>계산기 결과 두 개, AI 답 두 개, 같은 곳 한 줄과 다른 곳 한 줄이 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<p><b>계산기</b>: 1776, 1776</p>
+<div class="ai"><span class="lb">AI 답 예시 · 실제 답은 물을 때마다 다릅니다.</span>
+첫째 대화: 출퇴근 시간에 그날 배운 내용을 10분씩 요약 노트로 다시 읽어 보세요.<br>
+둘째 대화: 수업 직후 15분 안에 핵심 세 가지를 직접 적어 두고, 주말에 한 번 더 확인하세요.</div>
+<p><b>같은 곳</b>: 둘 다 짧은 시간을 쪼개 쓰라고 한다.</p>
+<p><b>다른 곳</b>: 언제 할지(출퇴근 길과 수업 직후)와 누가 정리할지(다시 읽기와 직접 적기)가 다르다.</p>
+<p>둘째 답은 2주차에 학생 B에게 들은 '지하철 10분'과 다릅니다. 어느 답이 맞는지는 AI가 아니라 내 상황이 정합니다. 출력이 매번 달라지니, 일을 맡길 때는 결과의 모양(분량, 형식, 하지 말 것)을 내가 정해 줘야 합니다. STEP 6에서 합니다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s5">이 단계 완료</button>
+
+<div class="stephead"><span class="no">STEP 6</span><span class="t">AI에게 맡길 단계를 지시문으로 바꾸기</span><span class="tm">25분</span></div>
+<p class="why">지시문(프롬프트)도 절차 설계입니다. 입력, 처리, 출력, 조건을 적으면 AI에게 줄 수 있는 지시문이 됩니다.</p>
+<ol class="do">
+<li>STEP 2 표에서 '누가 처리'가 AI인 단계 하나를 고릅니다.</li>
+<li>아래 틀에 맞춰 지시문을 씁니다. 처리에는 STEP 3의 조건을 넣습니다.</li>
+<li>실제 자료(개인정보가 없는 것)를 넣고 <b>새 대화 두 곳</b>에서 돌립니다.</li>
+<li>두 출력의 모양이 같은지, 내용은 어디서 다른지 적습니다. STEP 5와 비교합니다.</li>
+</ol>
+<div class="code"><div class="lb">📋 구글 문서에 먼저 붙여 넣고 채운 뒤 AI에 보냅니다</div><button type="button">복사</button><pre>너에게 맡길 일: <mark>[단계 이름]</mark>&#10;&#10;입력: <mark>[무엇을 줄지]</mark>&#10;&#10;처리:&#10;1. <mark>[첫째로 할 일]</mark>&#10;2. <mark>[둘째로 할 일]</mark>&#10;- 만약 <mark>[조건]</mark>이면 <mark>[이렇게 한다]</mark>&#10;&#10;출력: <mark>[형식 · 분량 · 순서]</mark>&#10;&#10;하지 말 것: <mark>[금지]</mark></pre></div>
+<div class="check"><b>확인</b>지시문에 입력, 처리, 조건, 출력, 하지 말 것이 다 있고, 두 번 돌린 결과를 비교한 줄이 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<div class="code" style="margin-top:10px"><pre>너에게 맡길 일: 지난 수업 10분 요약&#10;&#10;입력: 첨부한 3주차 슬라이드 사진 12장&#10;&#10;처리:&#10;1. 슬라이드마다 핵심 문장 하나를 고른다.&#10;2. 수업의 흐름이 보이게 순서대로 잇는다.&#10;- 만약 사진의 글자가 흐려서 읽을 수 없으면, 추측하지 말고 '읽을 수 없음: ○번째 사진'이라고 적는다.&#10;&#10;출력: A4 한 쪽 이내. 번호 목록. 문장 끝에 슬라이드 번호를 괄호로 단다.&#10;&#10;하지 말 것: 슬라이드에 없는 예시나 설명을 더하지 않는다.</pre></div>
+<p><b>두 번 돌린 결과</b>: 두 출력 모두 번호 목록, 슬라이드 번호 괄호, A4 한 쪽 이내였습니다. 모양이 같았습니다. 고른 핵심 문장은 12개 가운데 2개가 달랐습니다. STEP 5에서 한 문장만 달라고 했을 때보다 차이가 훨씬 작았습니다.</p>
+<p><b>조건이 한 일</b>: 7번째 사진이 흔들려 있었는데, 두 출력 모두 '읽을 수 없음: 7번째 사진'이라고 적었습니다. 이 조건이 없던 처음 판에서는 AI가 7번째 슬라이드 내용을 그럴듯하게 지어 넣었습니다. 지어 넣는 문제는 5주차에서 다시 봅니다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s6">이 단계 완료</button>
+
+<h2>Part 5. 이번 주 기록</h2>
+<div class="stephead"><span class="no">STEP 7</span><span class="t">기록 질문 네 개에 답하기</span><span class="tm">10분</span></div>
+<p>1주차에 만든 학기 기록 문서 아래에 이어 씁니다.</p>
+<div class="code"><div class="lb">📋 학기 기록 문서에 붙여 넣기</div><button type="button">복사</button><pre>## 3주차 기록&#10;1. AI에게 처음 물은 말 (그대로 붙여 넣기):&#10;&#10;2. 바꿔 물은 말과 바꾼 이유:&#10;&#10;3. AI의 답 가운데 원문이나 사람에게 확인한 곳 (무엇으로 확인했나):&#10;&#10;4. 맡김 질문에 대한 내 답 한 줄&#10;AI에게 일을 맡기려면, 무엇을 얼마나 자세히 말해야 할까?&#10;→</pre></div>
+<div class="check"><b>확인</b>1번과 2번에 지시문의 처음 판과 고친 판이 있고, 3번에 무엇으로 확인했는지가 있으면 됩니다.</div>
+<details class="ans"><summary>정답 보기</summary><div class="in">
+<p><b>1. 처음 물은 말</b>: "이 슬라이드 사진들 10분 분량으로 요약해 줘"</p>
+<p><b>2. 바꿔 물은 말과 이유</b>: STEP 6의 지시문으로 바꿨다. 처음 판에서는 흐린 7번째 사진의 내용을 AI가 지어 넣었고, 분량도 물을 때마다 달랐다. 그래서 '읽을 수 없으면 적는다'는 조건과 출력 모양을 정했다.</p>
+<p><b>3. 확인한 곳</b>: 요약 12문장을 슬라이드 원본과 한 줄씩 대조했다. 처음 판의 7번 문장은 슬라이드에 없는 말이었다. Part 1의 '1946년 400명'은 NASA 누리집의 원문 기사에서 확인했다.</p>
+<p><b>4. 맡김 질문에 대한 내 답</b>: 처리 방법보다 출력의 모양과 '모르면 모른다고 적어라'를 자세히 말해야 했다. 처리는 AI가 알아서 잘했지만, 모를 때 어떻게 할지는 말하지 않으면 지어냈다.</p>
+</div></details>
+<button type="button" class="donebtn" data-s="s7">이 단계 완료</button>
+
+<div class="stephead"><span class="no">STEP 8</span><span class="t">마무리 점검</span><span class="tm">5분</span></div>
+<ul class="box">
+<li><label><input type="checkbox">라면 순서의 첫째 판과 둘째 판이 있고, 둘째 판의 반복에 멈추는 조건이 있다.</label></li>
+<li><label><input type="checkbox">2주차 새로운 순서를 입력 · 처리 · 출력 · 누가 처리 표로 바꿨다.</label></li>
+<li><label><input type="checkbox">출력과 입력이 이어지지 않는 곳을 찾아 조건을 넣었다.</label></li>
+<li><label><input type="checkbox">AI가 흐름도에 더한 것마다 받아들일지 버릴지 이유를 적었다.</label></li>
+<li><label><input type="checkbox">계산기와 AI에 같은 입력을 두 번 넣고 결과를 비교했다.</label></li>
+<li><label><input type="checkbox">지시문에 입력 · 처리 · 조건 · 출력 · 하지 말 것이 다 있다.</label></li>
+<li><label><input type="checkbox">지시문에 넣은 자료에 개인정보가 없다.</label></li>
+</ul>
+<button type="button" class="donebtn" data-s="s8">이 단계 완료</button>
+
+<h2>이번 주 과제</h2>
+<ul class="hw">
+<li><span class="tag">필수</span>처리 흐름표(조건 · 반복 포함) + AI 지시문 + 3주차 기록. 다음 수업 전날 23:59까지 학교 LMS에 제출.</li>
+<li><span class="tag">필수</span>다음 수업 전에 지시문을 실제 자료로 한 번 더 돌려 보고, 결과를 한 줄로 기록 3번에 덧붙이기.</li>
+<li><span class="tag">선택</span>일터나 학과에서 매주 되풀이하는 일 하나를 입력 · 처리 · 출력으로 적어 보기. 7주차 프로젝트 주제의 후보가 됩니다.</li>
+</ul>
+<h3>평가에서 보는 것</h3>
+<table>
+<tr><th>평가 영역</th><th>판단 기준</th><th>근거 자료</th></tr>
+<tr><td>AI 활용 과정</td><td>질문을 수정한 이유와 그에 따른 결과의 변화를 설명할 수 있는가</td><td>지시문의 처음 판과 고친 판, 기록 1·2번</td></tr>
+<tr><td>결과 검증</td><td>AI가 제시한 사실을 독립적인 자료로 확인했는가</td><td>STEP 4 판단표, 기록 3번</td></tr>
+<tr><td>수정·개선</td><td>오류나 한계를 발견한 뒤 결과물을 개선했는가</td><td>라면 순서 첫째 판과 둘째 판, 처리 흐름표의 조건</td></tr>
+</table>
+
+<h2>함께 볼 책 · 글 · 자료</h2>
+<p class="why">영어 글은 AI 번역으로 읽어도 됩니다. 다만 번역에서 한 문단을 골라 원문과 맞춰 보고, 다르게 옮긴 곳이 있으면 기록 3번에 적습니다.</p>
+<h3>책</h3>
+<ul class="ref">
+<li><div class="bib">이광근, 『컴퓨터과학이 여는 세계』, 문학동네, 2026 <small>2015년 책의 개정증보판</small></div><p>이번 주의 책입니다. 컴퓨터가 무엇이고 소프트웨어가 왜 그렇게 많은 일을 할 수 있는지를 수식 없이 설명합니다. 이번 판에는 인공지능의 미래가 더해졌습니다. <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=400556132" target="_blank" rel="noopener">책 정보</a></p></li>
+<li><div class="bib">브라이언 크리스천·톰 그리피스, 『알고리즘, 인생을 계산하다』, 이한음 옮김, 청림출판, 2018 <small>원제 Algorithms to Live By, 2016</small></div><p>언제 그만 찾고 결정할지, 할 일을 어떤 순서로 할지 같은 일상의 결정을 컴퓨터 과학의 알고리즘으로 풀어 봅니다. 알고리즘이 컴퓨터 안에만 있는 것이 아니라는 것을 보여 줍니다. <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=135083208" target="_blank" rel="noopener">책 정보</a></p></li>
+<li><div class="bib">찰스 펫졸드, 『CODE 코드』(2판), 김현규 옮김, 인사이트, 2023 <small>원제 Code, 2nd ed., 2022</small></div><p>손전등 신호와 점자에서 시작해, 생각하지 않는 기계가 어떻게 계산을 하게 되는지 한 단계씩 쌓아 올립니다. Advanced 트랙을 생각하는 학생에게 권합니다. <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=330301790" target="_blank" rel="noopener">책 정보</a></p></li>
+</ul>
+<h3>기사 · 글</h3>
+<ul class="ref">
+<li><div class="bib">Sarah A. Loff, "When the Computer Wore a Skirt: Langley's Computers, 1935–1970" <small>NASA, 2016 · 영어</small></div><p>Part 1의 출처입니다. '컴퓨터'가 사람의 직함이던 시절, 랭글리 연구소의 여성 계산원들이 어떤 일을 했는지 사진과 함께 보여 줍니다. <a href="https://www.nasa.gov/history/when-the-computer-wore-a-skirt-langleys-computers-1935-1970/" target="_blank" rel="noopener">읽기</a></p></li>
+<li><div class="bib">Financial Times, "Generative AI exists because of the transformer" <small>2023년 9월 12일 · 영어</small></div><p>생성형 AI가 다음 말을 어떻게 고르는지를 움직이는 그림으로 보여 주는 기사입니다. Part 3의 '다음 말 조각을 확률로 고른다'를 눈으로 볼 수 있습니다. <a href="https://ig.ft.com/generative-ai/" target="_blank" rel="noopener">읽기</a></p></li>
+<li><div class="bib">Stephen Wolfram, "What Is ChatGPT Doing … and Why Does It Work?" <small>2023년 2월 14일 · 영어 · 긴 글</small></div><p>ChatGPT가 한 번에 한 단어씩 덧붙이며 글을 만든다는 것을 첫 부분에서 예를 들어 설명합니다. 앞부분만 읽어도 Part 3이 깊어집니다. <a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/" target="_blank" rel="noopener">읽기</a></p></li>
+</ul>
+<h3>자료 · 링크</h3>
+<ul class="ref">
+<li><div class="bib">Google for Developers, Machine Learning Crash Course: "Introduction to Large Language Models" <small>무료 · 영어</small></div><p>Part 3의 출처입니다. 토큰과 언어 모델을 짧은 예로 설명합니다. 4주차 '데이터 · 모델 · 예측'으로 넘어가는 다리입니다. <a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener">열기</a></p></li>
+<li><div class="bib">MacTutor History of Mathematics, "Al-Khwarizmi" <small>세인트앤드루스대학교 · 영어</small></div><p>'알고리즘'이라는 말이 나온 수학자의 전기입니다. 그가 일한 바그다드의 '지혜의 집'이 어떤 곳이었는지 함께 나옵니다. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/" target="_blank" rel="noopener">열기</a></p></li>
+</ul>
+
+<h2>다음 주 예고</h2>
+<p><b>4주차 · AI는 무엇을 보고 배우는가?</b> 오늘 본 '다음 말을 확률로 고른다'에서 그 확률은 어디서 왔을까요? 데이터 · 모델 · 예측의 관계와, 머신러닝과 생성형 AI의 차이를 봅니다.</p>
+
+<nav class="pager"><a href="week02.html">← 2주차 · 문제를 발견하고 해결하는 디지털 사고</a><span class="off">4주차 · AI는 무엇을 보고 배우는가? (준비 중) →</span></nav>
+</main>
+<footer>건국대학교 「인공지능과 디지털 사고」 · 2027학년도 1학기 · 노진화 · <a href="../">노진화 강의자료실</a><br>페이지 형식 참고: <a href="https://dduniv-aicontents-lecture.vercel.app/" target="_blank" rel="noopener">AI콘텐츠제작 강의자료실</a></footer>
+<script>
+document.querySelectorAll('.code button').forEach(function(b){
+b.addEventListener('click',function(){
+var t=b.parentNode.querySelector('pre').innerText;
+var ok=function(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1500)};
+var old=function(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){b.textContent='직접 선택해 복사'}a.remove()};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,old)}else{old()}
+});
+});
+(function(){
+var KEY='kku-ai-week03',done=[];
+try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+var btns=document.querySelectorAll('.donebtn'),n=btns.length;
+function paint(){
+btns.forEach(function(b){var on=done.indexOf(b.getAttribute('data-s'))>-1;b.classList.toggle('on',on);b.textContent=on?'완료함 ✓':'이 단계 완료'});
+document.getElementById('prog').textContent=done.length+' / '+n;
+document.getElementById('bar').style.width=(n?done.length/n*100:0)+'%';
+}
+btns.forEach(function(b){b.addEventListener('click',function(){
+var s=b.getAttribute('data-s'),i=done.indexOf(s);
+if(i>-1){done.splice(i,1)}else{done.push(s)}
+try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+paint();
+})});
+paint();
+})();
+</script>
+</body>
+</html>
